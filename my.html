@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question from the Heart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styling - More Romantic */
+        body { 
+            font-family: 'Dancing Script', cursive, 'Georgia', serif; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fff0f5; /* Blushing Pale Rose background */
+            color: #d81b60; /* Deep Romantic Pink text */
+            flex-direction: column;
+            text-align: center;
+            position: relative; 
+            /* Subtle radial gradient for depth */
+            background-image: radial-gradient(circle at center, #ffffff 0%, #fff0f5 70%);
+            overflow: hidden; /* Prevent scrollbars from the background hearts */
+        }
+        
+        /* === Repeating Heart Background Layer 1 (More Dense) === */
+        body::before {
+            /* Increased hearts for a denser pattern */
+            content: "❤️❤️❤️❤️❤️\A❤️❤️❤️❤️❤️\A❤️❤️❤️❤️❤️\A❤️❤️❤️❤️❤️\A❤️❤️❤️❤️❤️"; 
+            position: fixed;
+            top: -100px; /* Shift up slightly to fill space */
+            left: -100px; /* Shift left slightly to fill space */
+            width: 120%; /* Increase coverage */
+            height: 120%; /* Increase coverage */
+            z-index: 1; /* Below content */
+            opacity: 0.15; /* Slightly more visible */
+            font-size: 60px; /* Smaller hearts, closer together */
+            line-height: 120px; /* Vertical spacing */
+            letter-spacing: 60px; /* Horizontal spacing */
+            color: #ff69b4; /* Hot Pink color for the hearts */
+            pointer-events: none; 
+            white-space: pre; 
+            transform: rotate(-10deg); /* Tilt the pattern slightly */
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+        
+        /* === Repeating Heart Background Layer 2 (Lighter, Different Angle/Color) === */
+        body::after {
+            /* Same density, but different look */
+            content: "🤍💖🤍💖🤍\A🤍💖🤍💖🤍\A🤍💖🤍💖🤍\A🤍💖🤍💖🤍"; 
+            position: fixed;
+            top: -50px; 
+            left: -50px; 
+            width: 110%; 
+            height: 110%; 
+            z-index: 2; /* Layer between layer 1 and main content */
+            opacity: 0.08; /* Very subtle transparency */
+            font-size: 70px; /* Slightly larger hearts */
+            line-height: 150px; 
+            letter-spacing: 150px; 
+            color: #ffffff; /* White and pink hearts for variety */
+            pointer-events: none; 
+            white-space: pre; 
+            transform: rotate(5deg); /* Tilt in the opposite direction */
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+        /* ====================================== */
+
+
+        h1 {
+            color: #d81b60; /* Main accent color */
+            font-size: 4em; /* Larger, more striking text */
+            margin-bottom: 60px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        /* === Bharti Pulse Glow/Heartbeat Style (Heartbeat Animation, No Glow) === */
+        @keyframes pulse-glow { 
+            0% { 
+                /* Removed text-shadow (glow) as requested */
+                transform: scale(1);
+            } 
+            50% { 
+                /* Removed text-shadow (glow) as requested */
+                transform: scale(1.025); /* Heartbeat effect (scale up) */
+            } 
+            100% { 
+                /* Removed text-shadow (glow) as requested */
+                transform: scale(1);
+            }
+        }
+        
+        .pulse-glow { 
+            animation: pulse-glow 1s infinite; /* Faster heartbeat animation */
+            display: inline-block; 
+            /* Added margin to prevent surrounding elements from jumping due to the scale effect */
+            margin: 0 5px;
+        }
+        /* ============================================== */
+
+        /* === bellav_137 Float Animation (KEPT) === */
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .animate-handle {
+            animation: float 2s infinite ease-in-out;
+            display: inline-block;
+        }
+        /* ================================== */
+
+
+        .question-line {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 50px; /* Wider gap for better visual separation */
+            position: relative;
+            z-index: 10; /* Ensure buttons are above any effects */
+        }
+
+        /* Button Styling - More Elegant */
+        .btn {
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            border: 4px solid white; /* White border for contrast */
+            border-radius: 50px; /* Rounded pill shape */
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smoother transitions for general hover */
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* General hover effect for buttons (applies to YES) */
+        .btn:hover { 
+            transform: scale(1.05); /* Slight growth */
+            box-shadow: 0 8px 15px rgba(255, 105, 180, 0.6); /* Pink glow on hover */
+        }
+
+        /* YES Button - Now has the flicker animation & Romantic Color */
+        #yes-btn {
+            background-color: #ff69b4; /* Hot Pink */
+            color: white;
+            animation: flicker-yes 0.5s infinite alternate;
+        }
+
+        /* NO Button - Jumpy & Unclickable, Romantic Color */
+        #no-btn {
+            background-color: #4a235a; /* Deep Purple */
+            color: white;
+            position: relative;
+            /* Remove smooth transition for jarring movement */
+            transition: none; 
+            pointer-events: auto;
+        }
+
+        /* Flicker Keyframes for the "YES" button */
+        @keyframes flicker-yes {
+            0% { opacity: 1; box-shadow: 0 0 12px rgba(255, 105, 180, 0.9); } /* Pink glow */
+            50% { opacity: 0.8; box-shadow: none; }
+            100% { opacity: 1; box-shadow: 0 0 12px rgba(255, 105, 180, 0.9); } /* Pink glow */
+        }
+
+        /* Success Message & GIF Styling */
+        #success-message {
+            display: none; 
+            margin-top: 50px; 
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.4);
+            border: 5px solid #d81b60;
+            z-index: 10;
+        }
+
+        #success-message img {
+            max-width: 90%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 25px;
+        }
+
+        #success-message p {
+            font-size: 3.5em; 
+            color: #d81b60;
+            font-weight: 700; 
+            /* This heartbeat animation is for the success message text */
+            animation: heartbeat 1.5s infinite; 
+        }
+        
+        /* Heartbeat Animation for Success Message (KEPT) */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="question-line">
+        <span class="animate-handle">bellav_137</span>
+    </div>
+    <h1>Hi <span class="pulse-glow">Bharti</span>, will you be my valentine?</h1>
+
+    <div class="buttons-container" id="button-section">
+        <button class="btn" id="yes-btn">YES</button>
+        <button class="btn" id="no-btn">NO</button>
+    </div>
+
+    <div id="success-message">
+        <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2R0dXdwZGk2MTExZTByNDk3ejVyOWQxeDl3Yzlwemt3OGJkZmVwaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/bhsic2gAyxSHJqJNiL/giphy.gif" alt="Celebration GIF">
+        <p>Yay! Best decision. ❤️</p>
+    </div>
+
+    <script>
+        const yesButton = document.getElementById('yes-btn');
+        const noButton = document.getElementById('no-btn');
+        const buttonSection = document.getElementById('button-section');
+        const successMessage = document.getElementById('success-message');
+
+        yesButton.addEventListener('click', () => {
+            // 1. Hide the buttons
+            buttonSection.style.display = 'none';
+            // 2. Display the success message and GIF
+            successMessage.style.display = 'block';
+        });
+
+        // 1. Make the 'No' button jump when the cursor hovers over it
+        noButton.addEventListener('mouseover', () => {
+            // Randomly generate horizontal (X) and vertical (Y) movement within a larger range for a funnier effect
+            const moveRange = 150; 
+            const randomX = Math.random() * moveRange * 2 - moveRange; 
+            const randomY = Math.random() * moveRange * 2 - moveRange; 
+
+            noButton.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        });
+
+        // 2. Make the 'No' button unselectable/unclickable
+        noButton.addEventListener('click', (event) => {
+            event.preventDefault(); 
+            // Reset position after a failed click attempt
+            noButton.style.transform = 'translate(0px, 0px)'; 
+            console.log("The 'No' button is not clickable!");
+        });
+    </script>
+</body>
+</html> 
